@@ -1,6 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+*.uid
+*.import
 
 # Godot-specific ignores
 *.translation
@@ -10,7 +12,7 @@ export_presets.cfg
 # Imported textures and samples
 .import/
 
-# Mono / C# builds (if ever enabled)
+# Mono / C# builds
 .mono/
 data_*/
 mono_crash.*.json

@@ -32,8 +32,8 @@ layer = 10
 [node name="TopLeft" type="MarginContainer" parent="HUD"]
 offset_left = 8.0
 offset_top = 6.0
-offset_right = 632.0
-offset_bottom = 44.0
+offset_right = 470.0
+offset_bottom = 42.0
 
 [node name="LocationLabel" type="Label" parent="HUD/TopLeft"]
 layout_mode = 2
@@ -41,25 +41,25 @@ theme_override_colors/font_color = Color(0.96, 0.92, 0.76, 1)
 theme_override_colors/font_shadow_color = Color(0.05, 0.06, 0.1, 0.9)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 9
+theme_override_font_sizes/font_size = 8
 text = "Loading Agartha's Gem..."
 
-[node name="BottomCenter" type="MarginContainer" parent="HUD"]
-anchors_preset = 12
-anchor_top = 1.0
+[node name="TopRight" type="MarginContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -24.0
-offset_bottom = -4.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_left = -210.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 26.0
+grow_horizontal = 0
 
-[node name="HotbarLabel" type="Label" parent="HUD/BottomCenter"]
+[node name="ClockLabel" type="Label" parent="HUD/TopRight"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.64, 0.98, 0.88, 1)
+theme_override_colors/font_color = Color(0.58, 1.0, 0.86, 1)
 theme_override_colors/font_shadow_color = Color(0.05, 0.06, 0.1, 0.9)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 10
-text = "[1] Copper Pickaxe"
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 9
+text = "Central Sun: Radiant Zenith"
+horizontal_alignment = 2

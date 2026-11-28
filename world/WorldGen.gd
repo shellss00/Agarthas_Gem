@@ -15,6 +15,7 @@ var seed_val: int
 var fg_grid: PackedByteArray
 var bg_grid: PackedByteArray
 var spawn_tile: Vector2i
+var chest_tiles: Array[Vector2i] = []
 
 func generate(w: int, h: int, p_seed: int) -> void:
 	width = w
@@ -25,6 +26,7 @@ func generate(w: int, h: int, p_seed: int) -> void:
 	fg_grid.resize(width * height)
 	bg_grid.resize(width * height)
 	fg_grid.fill(TileDefs.Id.AIR)
+	chest_tiles.clear()
 	bg_grid.fill(TileDefs.Id.AIR)
 
 	var surface_noise := FastNoiseLite.new()
@@ -196,6 +198,7 @@ func generate(w: int, h: int, p_seed: int) -> void:
 	# Pass 3: Starter water pond just east of Shambhala spawn (great for testing Goal 4 liquid draining!)
 	_carve_surface_pond(center_x + 14, surface_heights[center_x + 14], 7, 4)
 
+	chest_tiles.append(Vector2i(center_x - 8, surface_heights[center_x - 8] - 1))
 	spawn_tile = Vector2i(center_x, surface_heights[center_x] - 2)
 
 func _set_fg(x: int, y: int, id: int) -> void:
@@ -232,6 +235,7 @@ func _place_shambhala_arch(x: int, base_y: int) -> void:
 	for dx in range(-2, 3):
 		_set_fg(x + dx, base_y - 4, TileDefs.Id.JADE_BRICK)
 	_set_fg(x, base_y - 5, TileDefs.Id.VRIL_CRYSTAL)
+	chest_tiles.append(Vector2i(x, base_y))
 
 func _carve_surface_pond(cx: int, sy: int, half_w: int, depth: int) -> void:
 	for dx in range(-half_w, half_w + 1):

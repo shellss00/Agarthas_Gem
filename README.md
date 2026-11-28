@@ -18,9 +18,9 @@ A 16-bit retro pixel-art 2D Inner Earth sandbox game (Terraria-style) built in *
 - [x] **Goal 1:** Godot 4.7 Project Setup & Repo Scaffold
 - [x] **Goal 2:** 4-Direction World Generation (N/S/E/W)
 - [x] **Goal 3:** Player Movement, Mining & Block Placement
-- [ ] **Goal 4:** Natural Liquid Physics (Water, Magma & Subterranean Liquids)
-- [ ] **Goal 5:** Central Sun & Eclipse Lighting Cycle
-- [ ] **Goal 6:** Inventory, Ores, Rare Artifacts & Vril Crafting
+- [x] **Goal 4:** Natural Liquid Physics (Water, Magma & Subterranean Liquids)
+- [x] **Goal 5:** Central Sun & Eclipse Lighting Cycle
+- [x] **Goal 6:** Inventory, Ores, Rare Artifacts & Vril Crafting
 - [ ] **Goal 7:** Housing, Survival (Eat/Drink/Sleep) & Agartha Farming
 - [ ] **Goal 8:** Otherworldly Beings, Wildlife & Factions
 - [ ] **Goal 9:** Legendary Bosses & Endgame Progression
