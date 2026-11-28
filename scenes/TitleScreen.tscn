@@ -1,0 +1,153 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/TitleScreen.gd" id="1_title"]
+[ext_resource type="Texture2D" path="res://assets/sprites/title_bg.png" id="2_bg"]
+[ext_resource type="Script" path="res://ui/TitleMotes.gd" id="3_motes"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.0470588, 0.0627451, 0.145098, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.356863, 0.92549, 0.843137, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="BackgroundArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Vignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.10, 0.28)
+
+[node name="MoteLayer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_motes")
+
+[node name="CenterPanel" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="CenterPanel"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterPanel/Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterPanel/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.988235, 0.858824, 0.45098, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.04, 0.12, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 40
+text = "AGARTHA'S GEM"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterPanel/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.556863, 0.968627, 0.909804, 1)
+theme_override_font_sizes/font_size = 15
+text = "Inner Earth Sandbox  •  North / South / East / West"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterPanel/Card/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "✦  Enter Agartha  ✦"
+
+[node name="SeedRow" type="HBoxContainer" parent="CenterPanel/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SeedLabel" type="Label" parent="CenterPanel/Card/VBox/SeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.88, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "World Seed:"
+
+[node name="SeedInput" type="LineEdit" parent="CenterPanel/Card/VBox/SeedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "133742"
+placeholder_text = "Enter seed..."
+
+[node name="RandomBtn" type="Button" parent="CenterPanel/Card/VBox/SeedRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Random"
+
+[node name="BottomRow" type="HBoxContainer" parent="CenterPanel/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FullscreenBtn" type="Button" parent="CenterPanel/Card/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Fullscreen (F11)"
+
+[node name="QuitBtn" type="Button" parent="CenterPanel/Card/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Quit"
+
+[node name="Hint" type="Label" parent="CenterPanel/Card/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.78, 0.90, 0.9)
+theme_override_font_sizes/font_size = 12
+text = "WASD / Space: Move  •  LMB: Mine  •  RMB / E: Place & Loot  •  Tab: Craft  •  G: Grapple  •  T: Eclipse"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="CenterPanel/Card/VBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterPanel/Card/VBox/SeedRow/RandomBtn" to="." method="_on_random_seed_pressed"]
+[connection signal="pressed" from="CenterPanel/Card/VBox/BottomRow/FullscreenBtn" to="." method="_on_fullscreen_pressed"]
+[connection signal="pressed" from="CenterPanel/Card/VBox/BottomRow/QuitBtn" to="." method="_on_quit_pressed"]

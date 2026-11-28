@@ -7,8 +7,8 @@ config_version=5
 [application]
 
 config/name="Agartha's Gem"
-config/description="16-bit retro 2D Inner Earth sandbox game (Terraria-style) with 4-direction N/S/E/W exploration, natural liquid physics, Vril energy crafting, and Central Sun Eclipse cycles."
-run/main_scene="res://scenes/Main.tscn"
+config/description="Luminous HD pixel-art 2D Inner Earth sandbox game (Terraria-style) with 4-direction N/S/E/W exploration, natural liquid physics, Vril energy crafting, and Central Sun Eclipse cycles."
+run/main_scene="res://scenes/TitleScreen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -18,8 +18,8 @@ GameManager="*res://autoload/GameManager.gd"
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
@@ -84,4 +84,4 @@ toggle_fullscreen={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="forward_plus"
 rendering_device/driver.windows="d3d12"
-environment/defaults/default_clear_color=Color(0.0588235, 0.0784314, 0.129412, 1)
+environment/defaults/default_clear_color=Color(0.0431373, 0.0588235, 0.133333, 1)

@@ -21,10 +21,10 @@ func _draw() -> void:
 		return
 	var half_vp := get_viewport_rect().size * 0.5 + Vector2(48, 48)
 	var center := cam.get_screen_center_position()
-	var min_x := clampi(int(floor((center.x - half_vp.x) / 16.0)), 0, world_map.world_gen.width - 1)
-	var max_x := clampi(int(ceil((center.x + half_vp.x) / 16.0)), 0, world_map.world_gen.width - 1)
-	var min_y := clampi(int(floor((center.y - half_vp.y) / 16.0)), 0, world_map.world_gen.height - 1)
-	var max_y := clampi(int(ceil((center.y + half_vp.y) / 16.0)), 0, world_map.world_gen.height - 1)
+	var min_x := clampi(int(floor((center.x - half_vp.x) / float(GameManager.TILE_SIZE))), 0, world_map.world_gen.width - 1)
+	var max_x := clampi(int(ceil((center.x + half_vp.x) / float(GameManager.TILE_SIZE))), 0, world_map.world_gen.width - 1)
+	var min_y := clampi(int(floor((center.y - half_vp.y) / float(GameManager.TILE_SIZE))), 0, world_map.world_gen.height - 1)
+	var max_y := clampi(int(ceil((center.y + half_vp.y) / float(GameManager.TILE_SIZE))), 0, world_map.world_gen.height - 1)
 
 	var eclipse_boost := 1.6 if GameManager.current_sun_phase == GameManager.SunPhase.ECLIPSE else 1.0
 	var pulse := 0.85 + sin(pulse_t) * 0.15
@@ -41,18 +41,18 @@ func _draw() -> void:
 			elif id == TileDefs.Id.SOL_CORE_ORE:
 				col = Color(1.0, 0.55, 0.16, 0.16 * pulse)
 			if col.a > 0.0:
-				draw_circle(Vector2(x * 16 + 8, y * 16 + 8), 16.0 * pulse, col)
+				draw_circle(Vector2(x * GameManager.TILE_SIZE + GameManager.TILE_SIZE / 2, y * GameManager.TILE_SIZE + GameManager.TILE_SIZE / 2), float(GameManager.TILE_SIZE) * pulse, col)
 
 	# Draw 16-bit Shambhala / Lemurian Loot Chests
 	for ct in world_map.chests.keys():
 		if ct.x < min_x or ct.x > max_x or ct.y < min_y or ct.y > max_y:
 			continue
 		var opened: bool = world_map.chests[ct]["opened"]
-		var tl := Vector2(ct.x * 16 + 1, ct.y * 16 + 4)
+		var tl := Vector2(ct.x * GameManager.TILE_SIZE + 2, ct.y * GameManager.TILE_SIZE + 6)
 		var body_col := Color(0.45, 0.36, 0.28) if opened else Color(0.20, 0.62, 0.54)
 		var trim_col := Color(0.65, 0.56, 0.42) if opened else Color(0.98, 0.84, 0.36)
-		draw_rect(Rect2(tl, Vector2(14, 12)), body_col)
-		draw_rect(Rect2(tl, Vector2(14, 4)), trim_col)
+		draw_rect(Rect2(tl, Vector2(20, 16)), body_col)
+		draw_rect(Rect2(tl, Vector2(20, 5)), trim_col)
 		draw_rect(Rect2(tl + Vector2(5, 4), Vector2(4, 3)), Color(0.98, 0.96, 0.72))
 		if not opened:
 			draw_circle(tl + Vector2(7, 5), 11.0 * pulse, Color(0.98, 0.86, 0.42, 0.16))

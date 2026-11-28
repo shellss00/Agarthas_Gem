@@ -183,7 +183,7 @@ func _trigger_obsidian_reaction(ox: int, oy: int, idx_a: int, idx_b: int) -> voi
 	liquid_type[idx_b] = LiquidType.NONE
 	liquid_level[idx_b] = 0
 	world_map.set_fg_tile(Vector2i(ox, oy), TileDefs.Id.OBSIDIAN)
-	reaction_flashes.append({"pos": Vector2(ox * 16 + 8, oy * 16 + 8), "t": 0.35})
+	reaction_flashes.append({"pos": Vector2(ox * GameManager.TILE_SIZE + GameManager.TILE_SIZE / 2, oy * GameManager.TILE_SIZE + GameManager.TILE_SIZE / 2), "t": 0.35})
 
 func _draw() -> void:
 	# Only draw liquids inside the active camera viewport for crisp 60 FPS rendering
@@ -192,10 +192,10 @@ func _draw() -> void:
 		return
 	var half_vp := get_viewport_rect().size * 0.5 + Vector2(64, 64)
 	var center := cam.get_screen_center_position()
-	var min_x := clampi(int(floor((center.x - half_vp.x) / 16.0)), 0, width - 1)
-	var max_x := clampi(int(ceil((center.x + half_vp.x) / 16.0)), 0, width - 1)
-	var min_y := clampi(int(floor((center.y - half_vp.y) / 16.0)), 0, height - 1)
-	var max_y := clampi(int(ceil((center.y + half_vp.y) / 16.0)), 0, height - 1)
+	var min_x := clampi(int(floor((center.x - half_vp.x) / float(GameManager.TILE_SIZE))), 0, width - 1)
+	var max_x := clampi(int(ceil((center.x + half_vp.x) / float(GameManager.TILE_SIZE))), 0, width - 1)
+	var min_y := clampi(int(floor((center.y - half_vp.y) / float(GameManager.TILE_SIZE))), 0, height - 1)
+	var max_y := clampi(int(ceil((center.y + half_vp.y) / float(GameManager.TILE_SIZE))), 0, height - 1)
 
 	for y in range(min_y, max_y + 1):
 		var row := y * width
@@ -211,15 +211,15 @@ func _draw() -> void:
 			# Fill full height if liquid is falling from directly above (smooth waterfall!)
 			if y > 0 and liquid_type[(y - 1) * width + x] == ltype and liquid_level[(y - 1) * width + x] >= MIN_LEVEL:
 				frac = 1.0
-			var h_px := maxf(2.0, round(frac * 16.0))
-			var top_y := y * 16.0 + (16.0 - h_px)
+			var h_px := maxf(2.0, round(frac * float(GameManager.TILE_SIZE)))
+			var top_y := y * float(GameManager.TILE_SIZE) + (float(GameManager.TILE_SIZE) - h_px)
 			if ltype == LiquidType.WATER:
-				draw_rect(Rect2(x * 16.0, top_y, 16.0, h_px), Color(0.14, 0.56, 0.88, 0.72))
+				draw_rect(Rect2(x * float(GameManager.TILE_SIZE), top_y, float(GameManager.TILE_SIZE), h_px), Color(0.14, 0.56, 0.88, 0.72))
 				if frac < 0.99:
-					draw_rect(Rect2(x * 16.0, top_y, 16.0, 2.0), Color(0.56, 0.88, 1.0, 0.88))
+					draw_rect(Rect2(x * float(GameManager.TILE_SIZE), top_y, float(GameManager.TILE_SIZE), 2.0), Color(0.56, 0.88, 1.0, 0.88))
 			else:
-				draw_rect(Rect2(x * 16.0, top_y, 16.0, h_px), Color(0.96, 0.34, 0.08, 0.90))
-				draw_rect(Rect2(x * 16.0, top_y, 16.0, 2.0), Color(1.0, 0.84, 0.24, 0.96))
+				draw_rect(Rect2(x * float(GameManager.TILE_SIZE), top_y, float(GameManager.TILE_SIZE), h_px), Color(0.96, 0.34, 0.08, 0.90))
+				draw_rect(Rect2(x * float(GameManager.TILE_SIZE), top_y, float(GameManager.TILE_SIZE), 2.0), Color(1.0, 0.84, 0.24, 0.96))
 
 	for f in reaction_flashes:
 		var a := clampf(float(f["t"]) / 0.35, 0.0, 1.0)

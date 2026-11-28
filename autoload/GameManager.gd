@@ -8,7 +8,7 @@ signal vitals_changed(hunger: float, hydration: float, rest: float)
 signal player_location_changed(tile_pos: Vector2i, stratum: String, biome: String)
 
 # Core World Dimensions (16x16 pixel tiles)
-const TILE_SIZE: int = 16
+const TILE_SIZE: int = 24
 
 # Default fast-gen playable size (expandable up to 2400x900 Large worlds)
 var world_width: int = 640

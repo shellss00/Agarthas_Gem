@@ -83,7 +83,9 @@ func build_new_world(p_seed: int) -> void:
 			],
 		}
 
-	spawn_world_pos = Vector2(world_gen.spawn_tile.x * 16 + 8, world_gen.spawn_tile.y * 16 + 8)
+	var ts := float(GameManager.TILE_SIZE)
+	spawn_world_pos = Vector2(world_gen.spawn_tile.x * ts + ts * 0.5, world_gen.spawn_tile.y * ts + ts * 0.5)
+	_spawn_ambient_beings()
 	if glow_overlay.has_method("bind_world"):
 		glow_overlay.bind_world(self)
 	GameManager.world_ready.emit(p_seed)

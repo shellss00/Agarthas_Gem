@@ -23,7 +23,7 @@ const ITEMS: Dictionary = {
 	"copper_ore": {"name": "Copper Ore", "type": "material", "color": Color(0.89, 0.54, 0.28)},
 	"glow_iron_ore": {"name": "Glow-Iron Ore", "type": "material", "color": Color(0.56, 0.90, 0.94)},
 	"orichalcum_ore": {"name": "Orichalcum Ore", "type": "material", "color": Color(0.96, 0.80, 0.30)},
-	"vril_shard": {"name": "Raw Vril Shard", "type": "material", "color": Color(0.32, 0.98, 0.78)},
+	"vril_shard": {"name": "Raw Vril Shard", "type": "material", "color": Color(0.32, 0.98, 0.78), "icon": "res://assets/sprites/artifacts/vril_crystal_icon.png"},
 	"vril_cell": {"name": "Vril Energy Cell", "type": "material", "color": Color(0.58, 1.0, 0.88)},
 	"crust_steel_ore": {"name": "Crust-Steel Ore", "type": "material", "color": Color(0.76, 0.82, 0.90)},
 	"cryo_quartz_ore": {"name": "Polar Cryo-Quartz", "type": "material", "color": Color(0.45, 0.78, 1.0)},
@@ -31,11 +31,11 @@ const ITEMS: Dictionary = {
 	"resonance_loom": {"name": "Resonance Loom", "type": "station", "color": Color(0.38, 0.92, 0.84)},
 
 	# Rare Artifacts (found in Shambhala / Lemurian Ruin Chests)
-	"artifact_compass": {"name": "Lemurian Resonance Compass", "type": "artifact", "color": Color(1.0, 0.86, 0.36)},
-	"artifact_keycard": {"name": "Polar Breach Keycard", "type": "artifact", "color": Color(0.78, 0.90, 1.0)},
-	"artifact_cloak": {"name": "Tall White Phase-Cloak", "type": "artifact", "color": Color(0.86, 0.88, 1.0)},
-	"artifact_runestone": {"name": "Giant's Runestone", "type": "artifact", "color": Color(0.74, 0.56, 0.96)},
-	"artifact_rift_shard": {"name": "Interdimensional Rift-Shard", "type": "artifact", "color": Color(0.94, 0.38, 0.92)},
+	"artifact_compass": {"name": "Lemurian Resonance Compass", "type": "artifact", "color": Color(1.0, 0.86, 0.36), "icon": "res://assets/sprites/artifacts/artifact_compass.png"},
+	"artifact_keycard": {"name": "Polar Breach Keycard", "type": "artifact", "color": Color(0.78, 0.90, 1.0), "icon": "res://assets/sprites/artifacts/artifact_keycard.png"},
+	"artifact_cloak": {"name": "Tall White Phase-Cloak", "type": "artifact", "color": Color(0.86, 0.88, 1.0), "icon": "res://assets/sprites/artifacts/artifact_cloak.png"},
+	"artifact_runestone": {"name": "Giant's Runestone", "type": "artifact", "color": Color(0.74, 0.56, 0.96), "icon": "res://assets/sprites/artifacts/artifact_runestone.png"},
+	"artifact_rift_shard": {"name": "Interdimensional Rift-Shard", "type": "artifact", "color": Color(0.94, 0.38, 0.92), "icon": "res://assets/sprites/artifacts/artifact_rift_shard.png"},
 }
 
 const RARE_ARTIFACT_IDS: Array[String] = [
