@@ -5,18 +5,20 @@ extends Node
 signal eclipse_phase_changed(phase_name: String)
 signal world_ready(seed_value: int)
 signal vitals_changed(hunger: float, hydration: float, rest: float)
+signal player_location_changed(tile_pos: Vector2i, stratum: String, biome: String)
 
 # Core World Dimensions (16x16 pixel tiles)
 const TILE_SIZE: int = 16
-const WORLD_WIDTH: int = 2400
-const WORLD_HEIGHT: int = 900
 
-# Vertical Strata Y-Bands (North = 0 / Upper Crust Ceiling -> South = WORLD_HEIGHT / Core Abyss)
-const CEILING_END_Y: int = 198      # 0%  - 22%: Upper Crust Ceiling & Polar Breaches
-const SKY_END_Y: int = 324          # 22% - 36%: Hollow Sky & Central Sun Canopy
-const SURFACE_END_Y: int = 432      # 36% - 48%: Inner Surface (Shambhala, Fungal Forest, Fern Basin)
-const CAVERN_END_Y: int = 684       # 48% - 76%: Crystal Caverns & Sunless Sea
-const CORE_END_Y: int = 900         # 76% - 100%: The Core Abyss
+# Default fast-gen playable size (expandable up to 2400x900 Large worlds)
+var world_width: int = 640
+var world_height: int = 300
+
+# Proportional Vertical Strata Fractions (North = 0.0 / Upper Crust Ceiling -> South = 1.0 / Core Abyss)
+const CEILING_END_RATIO: float = 0.22   # 0%  - 22%: Upper Crust Ceiling & Polar Breaches
+const SKY_END_RATIO: float = 0.36       # 22% - 36%: Hollow Sky & Central Sun Canopy
+const SURFACE_END_RATIO: float = 0.48   # 36% - 48%: Inner Surface (Shambhala, Fungal Forest, Fern Basin)
+const CAVERN_END_RATIO: float = 0.76    # 48% - 76%: Crystal Caverns & Sunless Sea
 
 # Central Sun & Eclipse Cycle (20 minutes total)
 enum SunPhase { ZENITH, DUSK, ECLIPSE }
@@ -79,16 +81,38 @@ func load_settings() -> void:
 		for key in parsed.keys():
 			settings[key] = parsed[key]
 
+func get_ceiling_end_y() -> int:
+	return int(world_height * CEILING_END_RATIO)
+
+func get_sky_end_y() -> int:
+	return int(world_height * SKY_END_RATIO)
+
+func get_surface_end_y() -> int:
+	return int(world_height * SURFACE_END_RATIO)
+
+func get_cavern_end_y() -> int:
+	return int(world_height * CAVERN_END_RATIO)
+
 func get_stratum_name(tile_y: int) -> String:
-	if tile_y < CEILING_END_Y:
-		return "Upper Crust Ceiling (North)"
-	elif tile_y < SKY_END_Y:
+	if tile_y < get_ceiling_end_y():
+		return "North: Upper Crust Ceiling"
+	elif tile_y < get_sky_end_y():
 		return "Hollow Sky & Central Sun"
-	elif tile_y < SURFACE_END_Y:
-		return "Inner Surface — Shambhala"
-	elif tile_y < CAVERN_END_Y:
-		return "Crystal Caverns & Sunless Sea"
-	return "The Core Abyss (South)"
+	elif tile_y < get_surface_end_y():
+		return "Inner Surface"
+	elif tile_y < get_cavern_end_y():
+		return "South: Crystal Caverns"
+	return "Deep South: The Core Abyss"
+
+func get_horizontal_biome(tile_x: int) -> String:
+	var frac: float = float(tile_x) / float(maxi(1, world_width))
+	if frac < 0.11 or frac > 0.89:
+		return "Polar Breach Outpost"
+	elif frac < 0.37:
+		return "Bioluminescent Fungal Forest (West)"
+	elif frac > 0.63:
+		return "Prehistoric Fern Basin (East)"
+	return "Shambhala Terraces (Center)"
 
 func set_sun_phase(new_phase: SunPhase) -> void:
 	if current_sun_phase == new_phase:

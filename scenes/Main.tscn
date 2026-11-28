@@ -1,55 +1,65 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scenes/Main.gd" id="1_main"]
+[ext_resource type="Script" path="res://world/WorldMap.gd" id="2_world"]
+[ext_resource type="Script" path="res://player/Player.gd" id="3_player"]
+[ext_resource type="Script" path="res://ui/CentralSunBackdrop.gd" id="4_sun"]
 
-[node name="Main" type="Control"]
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="BackdropLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="CentralSunBackdrop" type="Control" parent="BackdropLayer"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_main")
+script = ExtResource("4_sun")
 
-[node name="Background" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
+[node name="WorldMap" type="Node2D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+script = ExtResource("3_player")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopLeft" type="MarginContainer" parent="HUD"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 632.0
+offset_bottom = 44.0
+
+[node name="LocationLabel" type="Label" parent="HUD/TopLeft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.06, 0.1, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 9
+text = "Loading Agartha's Gem..."
+
+[node name="BottomCenter" type="MarginContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -24.0
+offset_bottom = -4.0
 grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0588235, 0.0784314, 0.129412, 1)
+grow_vertical = 0
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="HotbarLabel" type="Label" parent="HUD/BottomCenter"]
 layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.960784, 0.843137, 0.498039, 1)
-theme_override_font_sizes/font_size = 28
-text = "AGARTHA'S GEM"
-horizontal_alignment = 1
-
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.588235, 0.94902, 0.843137, 1)
-theme_override_font_sizes/font_size = 12
-text = "Inner Earth 16-Bit Sandbox  •  North / South / East / West"
-horizontal_alignment = 1
-
-[node name="StatusLabel" type="Label" parent="CenterContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.76, 0.8, 0.86, 1)
+theme_override_colors/font_color = Color(0.64, 0.98, 0.88, 1)
+theme_override_colors/font_shadow_color = Color(0.05, 0.06, 0.1, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 10
-text = "Initializing..."
+text = "[1] Copper Pickaxe"
 horizontal_alignment = 1
