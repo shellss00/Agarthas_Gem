@@ -170,3 +170,27 @@ func _check_overhead_rubble(above: Vector2i) -> void:
 		rubble.setup(self, above, id)
 		add_child(rubble)
 		_check_overhead_rubble(Vector2i(above.x, above.y - 1))
+
+func _spawn_ambient_beings() -> void:
+	for c in get_children():
+		if c.name.begins_with("AmbientBeing_"):
+			c.queue_free()
+	var ts := float(GameManager.TILE_SIZE)
+	var cx := world_gen.spawn_tile.x
+	var sy := world_gen.spawn_tile.y
+
+	var oracle := Sprite2D.new()
+	oracle.name = "AmbientBeing_Oracle"
+	oracle.texture = load("res://assets/sprites/beings/cosmic_oracle.png")
+	oracle.position = Vector2((cx + 5) * ts, (sy - 1) * ts)
+	oracle.scale = Vector2(0.75, 0.75)
+	oracle.z_index = 1
+	add_child(oracle)
+
+	var fox := Sprite2D.new()
+	fox.name = "AmbientBeing_Fox"
+	fox.texture = load("res://assets/sprites/artifacts/cosmic_fox.png")
+	fox.position = Vector2((cx - 4) * ts, (sy + 1) * ts)
+	fox.scale = Vector2(0.85, 0.85)
+	fox.z_index = 1
+	add_child(fox)
